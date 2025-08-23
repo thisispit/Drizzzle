@@ -34,6 +34,23 @@ body {
     animation: gradientShift 20s ease infinite;
 }
 
+/* Subtle dot-matrix overlay like Nothing-style */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0);
+    background-size: 30px 30px;
+    pointer-events: none;
+    z-index: 0;
+    animation: dotFloat 20s ease-in-out infinite;
+}
+
+@keyframes dotFloat {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-10px, -10px); }
+}
+
 /* Enhanced weather-based background gradients with subtle colors */
 body.sunny {
     background: linear-gradient(135deg, #f7dc6f 0%, #f39c12 30%, #e67e22 100%);
@@ -302,12 +319,12 @@ body.snowy .search-btn:hover {
     min-height: 90vh;
     padding: 20px;
     position: relative;
-    background-color: rgba(0, 0, 0, 0.2);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
     border-radius: 20px;
     overflow: visible;
     z-index: 2;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     margin: 10px;
     will-change: transform;
     transform: translateZ(0);
@@ -383,24 +400,26 @@ body.snowy .search-btn:hover {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+    padding: 18px 16px;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
 }
 
 .app-title {
-    font-size: 22px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 300;
     color: #ffffff;
-    animation: textShimmer 4s ease-in-out infinite;
-    will-change: text-shadow;
-    transform: translateZ(0);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    opacity: 0.7;
 }
 
 .current-time {
-    font-size: 15px;
+    font-size: 12px;
     font-weight: 300;
-    color: #666;
-    animation: gentleFloat 3s ease-in-out infinite;
-    will-change: transform;
-    transform: translateZ(0);
+    color: rgba(255,255,255,0.85);
 }
 
 /* merged into the consolidated 768px block above */
@@ -489,9 +508,29 @@ body.snowy .search-btn:hover {
     margin-bottom: 20px;
 }
 
+/* Glass card for main weather block */
+.weather-display {
+    width: 100%;
+    padding: 28px 22px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 28px;
+    backdrop-filter: blur(25px);
+    margin-bottom: 18px;
+}
+
 .weather-icon {
-    font-size: 55px;
-    margin-bottom: 12px;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 18px;
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(10px);
     animation: gentleFloat 4s ease-in-out infinite;
     will-change: transform;
     transform: translateZ(0);
@@ -500,15 +539,15 @@ body.snowy .search-btn:hover {
 /* merged into the consolidated 768px block above */
 
 .location {
-    font-size: 17px;
-    font-weight: 300;
-    margin-bottom: 10px;
-    color: #ccc;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #e0e0e0;
 }
 
 .temperature {
-    font-size: 52px;
-    font-weight: 700;
+    font-size: 64px;
+    font-weight: 300;
     line-height: 1;
     margin-bottom: 10px;
 }
@@ -516,11 +555,12 @@ body.snowy .search-btn:hover {
 /* merged into the consolidated 768px block above */
 
 .description {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 300;
-    color: #999;
-    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    text-transform: capitalize;
     letter-spacing: 1px;
+    margin-bottom: 8px;
 }
 
 /* merged into the consolidated 768px block above */
@@ -562,11 +602,11 @@ body.snowy .search-btn:hover {
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    gap: 12px;
-    padding: 12px;
-    background-color: rgba(17, 17, 17, 0.8);
-    backdrop-filter: blur(10px);
-    border-radius: 12px;
+    gap: 16px;
+    padding: 22px;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(25px);
+    border-radius: 24px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s ease;
     will-change: transform, box-shadow;
@@ -586,7 +626,7 @@ body.snowy .search-btn:hover {
 
 .outfit-display:hover {
     transform: translateZ(0) translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
     border-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -901,35 +941,45 @@ body.snowy .search-btn:hover {
 .weather-details {
     display: flex;
     justify-content: space-between;
-    gap: 6px;
+    gap: 12px;
     margin-top: 12px;
-    padding: 10px;
-    background-color: #111;
-    border-radius: 12px;
-    border: 1px solid #333;
+    border-radius: 20px;
 }
 
 .detail-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     flex: 1;
     transition: all 0.2s ease;
-    border-radius: 8px;
-    padding: 5px;
+    border-radius: 16px;
+    padding: 16px 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
     will-change: transform, background-color;
     transform: translateZ(0);
 }
 
 .detail-item:hover {
-    background-color: rgba(255, 255, 255, 0.05);
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.2);
     transform: translateZ(0) translateY(-2px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
 }
 
 .detail-icon {
-    font-size: 16px;
-    opacity: 0.8;
+    font-size: 18px;
+    opacity: 0.85;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.03);
 }
 
 .detail-info {
@@ -940,15 +990,15 @@ body.snowy .search-btn:hover {
 }
 
 .detail-label {
-    font-size: 9px;
-    color: #666;
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
 }
 
 .detail-value {
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 500;
     color: #fff;
 }
 
