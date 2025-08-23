@@ -64,8 +64,14 @@ function showLoading() {
         </div>
     `;
     
-    // Clear any previous outfit recommendations while loading
-    document.getElementById('outfit').innerHTML = '';
+    // Hide outfit while loading
+    const outfitSection = document.querySelector('.outfit-section');
+    if (outfitSection) {
+        outfitSection.classList.remove('is-visible');
+        outfitSection.classList.add('is-hidden');
+    }
+    const outfit = document.getElementById('outfit');
+    if (outfit) outfit.innerHTML = '';
 }
 
 function hideLoading() {
@@ -140,18 +146,33 @@ function displayWeather(data) {
         </div>
     `;
     document.getElementById('weather-result').innerHTML = weatherResult;
+
+    // Reveal outfit section smoothly
+    const outfitSection = document.querySelector('.outfit-section');
+    if (outfitSection) {
+        outfitSection.classList.remove('is-hidden');
+        // Trigger reflow for transition
+        void outfitSection.offsetWidth;
+        outfitSection.classList.add('is-visible');
+    }
 }
 
+let lightningIntervalId = null;
 function changeBackground(weather) {
     const body = document.body;
-    
-    // Remove all weather classes
-    body.className = body.className.replace(/\b(sunny|cloudy|rainy|stormy|snowy|foggy)\b/g, '');
-    
-    // Remove existing animations
-    const existingAnimations = document.querySelectorAll('.rain-animation, .cloud, .snow-animation, .sun-particles, .lightning-flash, .fog-layer');
-    existingAnimations.forEach(el => el.remove());
-    
+
+    // Remove all weather classes safely
+    ['sunny','cloudy','rainy','stormy','snowy','foggy'].forEach(c => body.classList.remove(c));
+
+    // Remove existing animations/effects
+    document.querySelectorAll('.rain-animation, .cloud, .snow-animation, .sun-particles, .lightning-flash, .fog-layer').forEach(el => el.remove());
+
+    // Clear any existing lightning intervals to avoid stacking
+    if (lightningIntervalId !== null) {
+        clearInterval(lightningIntervalId);
+        lightningIntervalId = null;
+    }
+
     // Add weather-specific class and animations
     switch (weather) {
         case 'Clear':
@@ -287,8 +308,8 @@ function createSunParticles() {
 }
 
 function createLightning() {
-    // Enhanced lightning with better timing
-    setInterval(() => {
+    // Prevent multiple intervals (handled by changeBackground)
+    lightningIntervalId = setInterval(() => {
         const flash = document.createElement('div');
         flash.className = 'lightning-flash';
         flash.style.cssText = `
@@ -296,7 +317,7 @@ function createLightning() {
             box-shadow: 0 0 50px rgba(255, 255, 255, 0.6);
         `;
         document.body.appendChild(flash);
-        
+
         setTimeout(() => flash.remove(), 200);
     }, 2500 + Math.random() * 4000);
 }
@@ -350,8 +371,9 @@ function getOutfitRecommendation(weather, temperature) {
         recommendation.description = 'Light, breathable clothing';
         recommendation.colors = 'Light colors (white, beige, pastels) to reflect heat';
         recommendation.accessories = 'Sunglasses, sun hat, sunscreen';
-    } else if (temperature >= 25) {
-        recommendation.icons = ['👔', '👖'];
+    if (temperature >= 15) {
+        // light jacket + long pants
+        recommendation.icons = ['\ud83e\udde5', '\ud83d\udc56'];
         recommendation.title = 'Warm Weather';
         recommendation.description = 'Comfortable summer attire';
         recommendation.colors = 'Bright or light colors';
@@ -363,7 +385,8 @@ function getOutfitRecommendation(weather, temperature) {
         recommendation.colors = 'Any colors you like';
         recommendation.accessories = 'Light scarf or cardigan';
     } else if (temperature >= 15) {
-        recommendation.icons = ['🧥', '�'];
+        // coat, pants, gloves
+        recommendation.icons = ['\ud83e\udde5', '\ud83d\udc56', '\ud83e\udde4'];
         recommendation.title = 'Cool Weather';
         recommendation.description = 'Light jacket recommended';
         recommendation.colors = 'Medium tones work well';

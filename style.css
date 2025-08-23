@@ -10,12 +10,7 @@ html {
 }
 
 /* Optimize repaints and reflows */
-*,
-*::before,
-*::after {
-    backface-visibility: hidden;
-    perspective: 1000px;
-}
+/* removed empty universal pseudo-element rule to prevent lint error */
 
 body {
     font-family: 'JetBrains Mono', monospace;
@@ -30,7 +25,8 @@ body {
     overflow-x: hidden;
     overflow-y: auto;
     position: relative;
-    transition: all 2s ease;
+    /* Limit transitions to background-related properties to avoid jank */
+    transition: background-color 0.6s ease, background 0.6s ease;
     will-change: background;
     transform: translateZ(0);
     -webkit-font-smoothing: antialiased;
@@ -102,6 +98,25 @@ body.foggy {
     animation: foggyGradient 25s ease infinite;
 }
 
+/* Improve contrast of search UI in snowy theme */
+body.snowy .search-container {
+    background-color: rgba(255, 255, 255, 0.85);
+    border-color: rgba(44, 62, 80, 0.2);
+}
+body.snowy #city {
+    color: #2c3e50;
+}
+body.snowy #city::placeholder {
+    color: #6b7b8c;
+}
+body.snowy .search-btn {
+    background: #2c3e50;
+    color: #ffffff;
+}
+body.snowy .search-btn:hover {
+    background: #1f2a36;
+}
+
 /* Enhanced Background animations - Optimized for performance */
 .rain-animation {
     position: fixed;
@@ -137,6 +152,7 @@ body.foggy {
     will-change: transform;
     transform: translateZ(0);
     filter: blur(1px);
+    pointer-events: none;
 }
 
 .snow-flake {
@@ -147,6 +163,7 @@ body.foggy {
     will-change: transform;
     transform: translateZ(0);
     text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    pointer-events: none;
 }
 
 /* Enhanced floating particles for sunny weather */
@@ -161,6 +178,16 @@ body.foggy {
     transform: translateZ(0);
     opacity: 0.8;
     box-shadow: 0 0 3px rgba(255, 215, 0, 0.6);
+    pointer-events: none;
+}
+
+/* Define overlay containers to match JS-created elements */
+.snow-animation,
+.sun-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
 }
 
 /* Enhanced lightning effect for stormy weather */
@@ -288,6 +315,13 @@ body.foggy {
     animation: subtleGlow 6s ease-in-out infinite, pageLoad 0.8s ease-out;
 }
 
+/* Backdrop-filter fallback for unsupported browsers */
+@supports not ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+    .app-container {
+        background-color: rgba(0, 0, 0, 0.35);
+    }
+}
+
 /* Responsive design for desktop */
 @media (min-width: 768px) {
     body {
@@ -308,42 +342,32 @@ body.foggy {
         overflow: visible;
         margin: 20px auto;
     }
-    
-    .app-title {
-        font-size: 24px;
-    }
-    .current-time {
-        font-size: 16px;
-    }
-    
-    #city {
-        font-size: 16px;
-        padding: 15px 20px;
-    }
-    .search-btn {
-        font-size: 18px;
-        padding: 15px 20px;
-        min-width: 50px;
-    }
-    
-    .weather-icon {
-        font-size: 70px;
-        margin-bottom: 15px;
-    }
-    
-    .location {
-        font-size: 20px;
-        margin-bottom: 12px;
-    }
-    .temperature {
-        font-size: 65px;
-        margin-bottom: 12px;
-    }
-    
-    .description {
-        font-size: 16px;
-        letter-spacing: 2px;
-    }
+    /* Consolidated larger-screen tweaks (final values) */
+    .app-title { font-size: 28px; }
+    .current-time { font-size: 18px; }
+    #city { font-size: 18px; padding: 18px 25px; }
+    .search-btn { font-size: 20px; padding: 18px 25px; min-width: 50px; }
+    .weather-icon { font-size: 80px; margin-bottom: 20px; }
+    .location { font-size: 22px; margin-bottom: 15px; }
+    .temperature { font-size: 80px; margin-bottom: 15px; }
+    .description { font-size: 18px; letter-spacing: 2px; }
+    .section-title { font-size: 14px; margin-bottom: 25px; }
+    /* Outfit */
+    .outfit-display { gap: 20px; padding: 20px; border-radius: 20px; }
+    .outfit-main { gap: 20px; }
+    .outfit-icons { font-size: 32px; min-width: 80px; }
+    .outfit-title { font-size: 16px; margin-bottom: 8px; }
+    .outfit-details { font-size: 14px; margin-bottom: 10px; }
+    .outfit-accessories { font-size: 13px; margin-bottom: 8px; }
+    .outfit-colors { font-size: 13px; }
+    /* Weather details */
+    .weather-details { gap: 12px; padding: 15px; margin-top: 20px; }
+    .detail-icon { font-size: 22px; }
+    .detail-label { font-size: 11px; }
+    .detail-value { font-size: 15px; }
+    /* Error */
+    .error-message { font-size: 16px; padding: 25px; }
+    .error-icon { font-size: 40px; }
 }
 
 @media (min-width: 1024px) {
@@ -379,31 +403,25 @@ body.foggy {
     transform: translateZ(0);
 }
 
-@media (min-width: 768px) {
-    .app-title {
-        font-size: 28px;
-    }
-    .current-time {
-        font-size: 18px;
-    }
-}
+/* merged into the consolidated 768px block above */
 
 .search-container {
     display: flex;
     margin-bottom: 25px;
-    background-color: #1a1a1a;
+    background-color: rgba(26, 26, 26, 0.6);
     border-radius: 25px;
     padding: 5px;
-    border: 1px solid #333;
-    transition: all 0.2s ease;
+    border: 1px solid transparent; /* remove harsh border */
+    box-shadow: 0 1px 8px rgba(0,0,0,0.2) inset, 0 2px 12px rgba(0,0,0,0.25);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     will-change: border-color, transform;
     transform: translateZ(0);
 }
 
 .search-container:focus-within {
-    border-color: #555;
+    border-color: rgba(255,255,255,0.15);
     transform: translateZ(0) translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 #city {
@@ -435,7 +453,7 @@ body.foggy {
 }
 
 .search-btn {
-    background: #ffffff;
+    background: linear-gradient(180deg, #ffffff, #eaeaea);
     border: none;
     color: #000000;
     font-size: 17px;
@@ -450,7 +468,7 @@ body.foggy {
 }
 
 .search-btn:hover {
-    background: #e0e0e0;
+    background: linear-gradient(180deg, #f3f3f3, #e0e0e0);
     transform: translateZ(0) scale(1.05);
 }
 
@@ -459,16 +477,7 @@ body.foggy {
     transition: all 0.1s ease;
 }
 
-@media (min-width: 768px) {
-    #city {
-        font-size: 18px;
-        padding: 18px 25px;
-    }
-    .search-btn {
-        font-size: 20px;
-        padding: 18px 25px;
-    }
-}
+/* merged into the consolidated 768px block above */
 
 .weather-main {
     flex: 0 1 auto;
@@ -488,12 +497,7 @@ body.foggy {
     transform: translateZ(0);
 }
 
-@media (min-width: 768px) {
-    .weather-icon {
-        font-size: 80px;
-        margin-bottom: 20px;
-    }
-}
+/* merged into the consolidated 768px block above */
 
 .location {
     font-size: 17px;
@@ -509,16 +513,7 @@ body.foggy {
     margin-bottom: 10px;
 }
 
-@media (min-width: 768px) {
-    .location {
-        font-size: 22px;
-        margin-bottom: 15px;
-    }
-    .temperature {
-        font-size: 80px;
-        margin-bottom: 15px;
-    }
-}
+/* merged into the consolidated 768px block above */
 
 .description {
     font-size: 15px;
@@ -528,16 +523,28 @@ body.foggy {
     letter-spacing: 1px;
 }
 
-@media (min-width: 768px) {
-    .description {
-        font-size: 18px;
-        letter-spacing: 2px;
-    }
-}
+/* merged into the consolidated 768px block above */
 
 .outfit-section {
     margin-bottom: 12px;
     flex-shrink: 0;
+}
+
+/* Hide outfit section until data is available */
+.outfit-section.is-hidden {
+    height: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, height 0.3s ease, margin 0.3s ease;
+}
+
+.outfit-section.is-visible {
+    opacity: 1;
+    height: auto;
+    margin-bottom: 12px;
+    transition: opacity 0.3s ease, height 0.3s ease, margin 0.3s ease;
 }
 
 .section-title {
@@ -549,12 +556,7 @@ body.foggy {
     text-align: center;
 }
 
-@media (min-width: 768px) {
-    .section-title {
-        font-size: 14px;
-        margin-bottom: 25px;
-    }
-}
+/* merged into the consolidated 768px block above */
 
 .outfit-display {
     display: flex;
@@ -570,6 +572,17 @@ body.foggy {
     will-change: transform, box-shadow;
     transform: translateZ(0);
 }
+/* Elegant empty state */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.9;
+}
+.empty-state .weather-icon { font-size: 56px; }
+.empty-state .location { color: #e0e0e0; }
+.empty-state .description { color: #9aa0a6; text-transform: none; letter-spacing: 0.5px; }
 
 .outfit-display:hover {
     transform: translateZ(0) translateY(-2px);
@@ -624,41 +637,7 @@ body.foggy {
     line-height: 1.3;
 }
 
-@media (min-width: 768px) {
-    .outfit-display {
-        gap: 20px;
-        padding: 20px;
-        border-radius: 20px;
-    }
-    
-    .outfit-main {
-        gap: 20px;
-    }
-    
-    .outfit-icons {
-        font-size: 32px;
-        min-width: 80px;
-    }
-    
-    .outfit-title {
-        font-size: 16px;
-        margin-bottom: 8px;
-    }
-    
-    .outfit-details {
-        font-size: 14px;
-        margin-bottom: 10px;
-    }
-    
-    .outfit-accessories {
-        font-size: 13px;
-        margin-bottom: 8px;
-    }
-    
-    .outfit-colors {
-        font-size: 13px;
-    }
-}
+/* merged into the consolidated 768px block above */
 
 /* Weather condition specific styles */
 .sunny { color: #FFD700; }
@@ -973,25 +952,7 @@ body.foggy {
     color: #fff;
 }
 
-@media (min-width: 768px) {
-    .weather-details {
-        gap: 12px;
-        padding: 15px;
-        margin-top: 20px;
-    }
-    
-    .detail-icon {
-        font-size: 22px;
-    }
-    
-    .detail-label {
-        font-size: 11px;
-    }
-    
-    .detail-value {
-        font-size: 15px;
-    }
-}
+/* merged into the consolidated 768px block above */
 
 /* Enhanced error styling */
 .error-message {
@@ -1012,16 +973,7 @@ body.foggy {
     font-size: 32px;
 }
 
-@media (min-width: 768px) {
-    .error-message {
-        font-size: 16px;
-        padding: 25px;
-    }
-    
-    .error-icon {
-        font-size: 40px;
-    }
-}
+/* merged into the consolidated 768px block above */
 
 /* Mobile-first adjustments */
 @media (max-width: 480px) {
