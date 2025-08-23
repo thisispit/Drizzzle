@@ -31,12 +31,6 @@ A beautiful, responsive weather application with real-time data and intelligent 
 - **Color Guidance** - Color recommendations based on weather and temperature
 - **Visual Icons** - Easy-to-understand clothing icons and emojis
 
-### ⚡ Performance Optimized
-- **Lightweight Animations** - Smooth animations that don't impact scrolling performance
-- **GPU Acceleration** - Hardware-accelerated transforms for buttery smooth experience
-- **Reduced Motion Support** - Respects user accessibility preferences
-- **Fast Loading** - Optimized for quick load times and smooth interactions
-
 ## 🎬 Demo
 
 ### Main Interface
