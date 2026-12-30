@@ -31,28 +31,6 @@ A beautiful, responsive weather application with real-time data and intelligent 
 - **Color Guidance** - Color recommendations based on weather and temperature
 - **Visual Icons** - Easy-to-understand clothing icons and emojis
 
-## 🎬 Demo
-
-### Main Interface
-![Main Interface](media/main-interface.gif)
-*Clean, modern interface with real-time clock and search functionality*
-
-### Weather Search
-![Weather Search](media/weather-search.gif)
-*Search for any city worldwide with instant results*
-
-### Dynamic Backgrounds
-![Dynamic Backgrounds](media/weather-backgrounds.gif)
-*Background changes based on weather conditions with matching animations*
-
-### Outfit Recommendations
-![Outfit Recommendations](media/outfit-recommendations.gif)
-*Smart clothing suggestions based on weather and temperature*
-
-### Responsive Design
-![Responsive Design](media/responsive-design.gif)
-*Perfect experience across all device sizes*
-
 ## 🚀 Getting Started
 
 ### Prerequisites
