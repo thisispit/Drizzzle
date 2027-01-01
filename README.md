@@ -12,13 +12,20 @@ A beautiful, responsive weather application with real-time data and intelligent 
 
 ### 🌡️ Weather Information
 - **Real-time Weather Data** - Powered by OpenWeatherMap API
-- **Current Temperature** - Accurate temperature readings in Celsius
+- **Current Temperature** - Switch between Celsius and Fahrenheit (°C / °F toggle, remembered locally)
+- **5-Day Forecast** - Scrollable daily forecast with highs, lows and rain probability
+- **Air Quality** - AQI badge (Good → Very poor)
+- **Sunrise & Sunset** - Shown in the city's local time
 - **Weather Conditions** - Detailed weather descriptions with appropriate icons
 - **Location Display** - City name and country information
 - **Additional Metrics** - Humidity, wind speed, and "feels like" temperature
+- **Geolocation** - One-tap "use my location" 📍
+- **Recent Searches** - Saved locally in the browser, no account needed
+- **Rain Radar** - Animated live rain radar (Leaflet + RainViewer, no API key)
+- **Works Offline** - Installable PWA; last viewed city is shown when offline
 
 ### 🎨 Visual Experience
-- **Dynamic Backgrounds** - Background colors change based on weather conditions
+- **Dynamic Backgrounds** - Colors change with weather conditions and time of day (day / dawn / dusk / night)
 - **Weather Animations** - Realistic rain, snow, and cloud animations
 - **Smooth Transitions** - GPU-accelerated animations with no performance lag
 - **Responsive Design** - Works perfectly on desktop, tablet, and mobile devices
@@ -53,10 +60,11 @@ A beautiful, responsive weather application with real-time data and intelligent 
 
 3. **Configure the API key**
    - Open `script.js`
-   - Replace the API key on line 19:
+   - Replace the API key at the top of the file:
    ```javascript
-   const apiKey = 'YOUR_API_KEY_HERE';
+   const API_KEY = 'YOUR_API_KEY_HERE';
    ```
+   - Because this is a frontend-only app, restrict the key by HTTP referrer in the OpenWeatherMap dashboard so it can't be reused elsewhere.
 
 4. **Launch the application**
    - Open `index.html` in your web browser
@@ -77,8 +85,14 @@ A beautiful, responsive weather application with real-time data and intelligent 
 - **Vanilla JavaScript** - No frameworks, pure JavaScript for performance
 
 ### APIs
-- **OpenWeatherMap API** - Real-time weather data
+- **OpenWeatherMap API** - Current weather, 5-day forecast and air quality
+- **RainViewer API** - Keyless rain radar frames
+- **OpenStreetMap + Leaflet** - Map tiles for the radar view
 - **Geolocation API** - Optional location detection
+
+### PWA
+- **manifest.json** - App metadata and icons
+- **sw.js** - Service worker caching the app shell for offline use
 
 ### Design Features
 - **Glassmorphism** - Modern frosted glass effects
@@ -115,6 +129,7 @@ A beautiful, responsive weather application with real-time data and intelligent 
   - 10-15°C: Warm clothing needed
   - 0-10°C: Winter gear required
   - Below 0°C: Heavy winter protection
+- **Rain Chance**: Umbrella suggestion when the forecast shows 50%+ rain probability
 
 - **Weather-Specific Accessories**:
   - Rain: Umbrella, raincoat

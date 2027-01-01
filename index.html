@@ -3,20 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Drizzzle — minimal weather app with 5-day forecast, air quality, rain radar and outfit tips.">
+    <meta name="theme-color" content="#2c3e50">
     <title>Drizzzle - Weather App</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="app-container">
         <div class="header">
             <h1 class="app-title">Drizzzle</h1>
-            <div class="current-time" id="current-time">12:00</div>
+            <div class="header-right">
+                <button id="unitToggle" class="unit-toggle" type="button" title="Toggle temperature units">°C</button>
+                <div class="current-time" id="current-time">12:00</div>
+            </div>
         </div>
-        
+
         <div class="search-container">
-            <input type="text" id="city" placeholder="Enter city name">
-            <button id="getWeather" class="search-btn" title="Search weather">🔍</button>
+            <input type="text" id="city" placeholder="Enter city name" aria-label="City name" maxlength="80" autocomplete="off">
+            <button id="geoBtn" class="geo-btn" type="button" title="Use my location" aria-label="Use my location">📍</button>
+            <button id="getWeather" class="search-btn" type="button" title="Search weather" aria-label="Search weather">🔍</button>
+        </div>
+
+        <div id="recent" class="recent-row is-hidden" aria-label="Recent searches">
+            <span class="recent-label">Recent</span>
+            <div id="recent-chips" class="recent-chips"></div>
         </div>
 
         <div id="weather-result" class="weather-main">
@@ -25,6 +41,18 @@
                 <div class="location">Check the weather anywhere</div>
                 <div class="description">Enter a city to get started</div>
             </div>
+        </div>
+
+        <div id="forecast-section" class="forecast-section is-hidden">
+            <div class="section-title">5-DAY FORECAST</div>
+            <div id="forecast-strip" class="forecast-strip"></div>
+        </div>
+
+        <button id="radarToggle" class="chip-btn radar-toggle is-hidden" type="button" aria-expanded="false">🗺 Rain radar</button>
+        <div id="radar-section" class="radar-section is-hidden">
+            <div class="section-title">RAIN RADAR</div>
+            <div id="radar-map" class="radar-map"></div>
+            <div id="radar-time" class="radar-meta">Live rain radar</div>
         </div>
 
         <div class="outfit-section is-hidden">
